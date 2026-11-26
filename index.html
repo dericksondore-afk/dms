@@ -9,9 +9,1664 @@
 <meta property="og:title" content="Sauti Music Co. — Every sound has a home">
 <meta property="og:description" content="Genuine instruments, M-Pesa checkout, countrywide delivery across Kenya.">
 <meta property="og:type" content="website">
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --ink:#14110F;
+  --ink-2:#3A332E;
+  --muted:#6E6459;
+  --cream:#FBF8F2;
+  --cream-2:#F4EEE3;
+  --card:#FFFFFF;
+  --line:#E7DFD2;
+  --terra:#DE5B2B;
+  --terra-dk:#B8451C;
+  --gold:#D9A441;
+  --green:#127C4B;
+  --radius:18px;
+  --shadow-sm:0 1px 2px rgba(20,17,15,.06);
+  --shadow:0 2px 4px rgba(20,17,15,.05), 0 18px 40px -22px rgba(20,17,15,.35);
+  --font:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --serif:"Iowan Old Style",Georgia,"Times New Roman",serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;font-family:var(--font);color:var(--ink);background:var(--cream);
+  line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+body.locked{overflow:hidden}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;line-height:1.12;margin:0;letter-spacing:-.015em}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2.5px solid var(--terra);outline-offset:2px;border-radius:6px}
+.wrap{width:min(1220px,100% - 40px);margin-inline:auto}
+@media(max-width:560px){.wrap{width:calc(100% - 28px)}}
+.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:#fff;padding:12px 18px;z-index:200}
+.skip:focus{left:12px;top:12px;border-radius:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ============ TOP BAR ============ */
+.topbar{background:var(--ink);color:#EFE7DA;font-size:12.5px;letter-spacing:.01em}
+.topbar .wrap{display:flex;align-items:center;justify-content:center;gap:18px;min-height:38px;flex-wrap:wrap;padding-block:6px}
+.topbar b{color:#fff;font-weight:600}
+.topbar .dot{width:5px;height:5px;border-radius:50%;background:var(--gold);flex:none}
+.topbar .hide-sm{display:none}
+@media(min-width:760px){.topbar .hide-sm{display:inline}}
+.topbar .mpesa{color:#7EE2AF;font-weight:600}
+
+/* ============ HEADER ============ */
+.site-header{position:sticky;top:0;z-index:60;background:rgba(251,248,242,.9);backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid var(--line)}
+.header-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-block:14px}
+.brand{display:flex;align-items:center;gap:10px;flex:none}
+.brand-mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(150deg,var(--terra),#8E2F12);display:grid;place-items:center;box-shadow:0 6px 16px -8px rgba(222,91,43,.9)}
+.brand-mark svg{width:22px;height:22px}
+.brand-name{font-family:var(--serif);font-size:21px;font-weight:600;letter-spacing:-.02em;line-height:1}
+.brand-sub{display:block;font-family:var(--font);font-size:9.5px;letter-spacing:.19em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-top:3px}
+.search{flex:1 1 100%;order:3;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 6px 6px 16px;box-shadow:var(--shadow-sm);transition:border-color .2s,box-shadow .2s}
+.search:focus-within{border-color:var(--terra);box-shadow:0 0 0 4px rgba(222,91,43,.12)}
+.search svg{width:17px;height:17px;color:var(--muted);flex:none}
+.search input{flex:1;border:0;background:none;padding:7px 0;min-width:0;font-size:14.5px}
+.search input::placeholder{color:#9C9186}
+.search button{background:var(--ink);color:#fff;border-radius:999px;padding:9px 17px;font-size:13.5px;font-weight:600;transition:background .2s}
+.search button:hover{background:var(--terra)}
+.actions{display:flex;align-items:center;gap:6px;order:2;margin-left:auto;flex:none}
+.icon-btn{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;position:relative;transition:background .18s,transform .18s}
+.icon-btn:hover{background:var(--cream-2)}
+.icon-btn:active{transform:scale(.94)}
+.icon-btn svg{width:21px;height:21px}
+.count{position:absolute;top:1px;right:1px;min-width:19px;height:19px;border-radius:999px;background:var(--terra);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 5px;border:2px solid var(--cream);line-height:1}
+.count[data-zero="true"]{display:none}
+.menu-btn{order:1}
+.menu-btn svg{width:23px;height:23px}
+
+.header-nav{display:none;border-top:1px solid var(--line)}
+.header-nav.open{display:block}
+.header-nav ul{list-style:none;margin:0;padding:10px 0 16px;display:flex;flex-direction:column;gap:2px}
+.header-nav a{display:flex;align-items:center;justify-content:space-between;padding:11px 4px;font-size:15px;font-weight:500;border-bottom:1px solid rgba(231,223,210,.7)}
+.header-nav a span{color:var(--muted);font-size:12px}
+
+@media(min-width:900px){
+  .menu-btn{display:none}
+  .search{flex:1 1 320px;order:2;max-width:520px;margin-inline:auto}
+  .actions{order:3;margin-left:0}
+  .header-nav{display:block !important;border-top:0}
+  .header-nav ul{flex-direction:row;gap:4px;padding:0 0 10px;overflow-x:auto;scrollbar-width:none}
+  .header-nav ul::-webkit-scrollbar{display:none}
+  .header-nav a{border-bottom:0;padding:8px 13px;border-radius:999px;font-size:13.8px;white-space:nowrap;transition:background .18s,color .18s}
+  .header-nav a span{display:none}
+  .header-nav a:hover{background:var(--cream-2)}
+  .header-nav a.hot{color:var(--terra-dk);font-weight:600}
+}
+
+/* ============ HERO ============ */
+.hero{position:relative;overflow:hidden;padding-block:clamp(28px,5vw,62px) clamp(38px,6vw,72px)}
+.hero::before{content:"";position:absolute;inset:-30% -10% auto auto;width:min(760px,90vw);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 50% 50%,rgba(217,164,65,.22),rgba(217,164,65,0) 62%);pointer-events:none}
+.hero-grid{display:grid;gap:clamp(28px,5vw,52px);align-items:center}
+@media(min-width:960px){.hero-grid{grid-template-columns:1.05fr .95fr}}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--terra-dk);background:rgba(222,91,43,.09);border:1px solid rgba(222,91,43,.22);padding:7px 13px;border-radius:999px}
+.hero h1{font-size:clamp(38px,6.6vw,68px);margin-top:18px;letter-spacing:-.03em}
+.hero h1 em{font-style:italic;color:var(--terra);position:relative}
+.hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:.04em;height:.11em;background:rgba(217,164,65,.5);border-radius:2px;z-index:-1}
+.hero-sub{margin-top:18px;font-size:clamp(15.5px,1.6vw,17.5px);color:var(--ink-2);max-width:52ch;line-height:1.65}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:999px;padding:14px 26px;font-weight:650;font-size:15px;transition:transform .18s,box-shadow .18s,background .18s,border-color .18s}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--ink);color:#fff;box-shadow:0 12px 26px -14px rgba(20,17,15,.85)}
+.btn-primary:hover{background:var(--terra);box-shadow:0 14px 30px -14px rgba(222,91,43,.9)}
+.btn-ghost{border:1.5px solid var(--line);background:#fff}
+.btn-ghost:hover{border-color:var(--ink);background:#fff}
+.btn-terra{background:var(--terra);color:#fff;box-shadow:0 12px 26px -14px rgba(222,91,43,.95)}
+.btn-terra:hover{background:var(--terra-dk)}
+.btn-block{width:100%}
+.hero-stats{display:flex;flex-wrap:wrap;gap:10px 30px;margin-top:32px;padding-top:24px;border-top:1px solid var(--line)}
+.hero-stats div strong{display:block;font-family:var(--serif);font-size:23px;line-height:1}
+.hero-stats div span{font-size:12px;color:var(--muted);letter-spacing:.02em}
+
+/* hero artwork */
+.stage{position:relative;min-height:390px;display:grid;place-items:center;isolation:isolate}
+.stage-rings{position:absolute;inset:0;display:grid;place-items:center;z-index:-1}
+.stage-rings i{position:absolute;border-radius:50%;border:1px solid rgba(20,17,15,.13)}
+.stage-rings i:nth-child(1){width:78%;aspect-ratio:1}
+.stage-rings i:nth-child(2){width:96%;aspect-ratio:1;border-color:rgba(20,17,15,.07)}
+.stage-rings i:nth-child(3){width:60%;aspect-ratio:1;background:linear-gradient(160deg,#F6E7CE,#EFD5B4);border:0;box-shadow:inset 0 2px 30px rgba(255,255,255,.7)}
+.float-card{position:absolute;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:var(--shadow);width:186px;animation:bob 7s ease-in-out infinite}
+.float-card .thumb{height:78px;border-radius:11px;font-size:32px}
+.float-card b{display:block;font-size:12.5px;margin-top:9px;line-height:1.3}
+.float-card small{color:var(--muted);font-size:11px}
+.float-card .price{color:var(--terra-dk);font-weight:700;font-size:12.5px;margin-top:3px}
+.fc1{top:2%;left:-2%;transform:rotate(-5deg);animation-delay:-1s}
+.fc2{top:30%;right:-3%;transform:rotate(4deg);animation-delay:-3s}
+.fc3{bottom:0;left:14%;transform:rotate(2.5deg);animation-delay:-5s}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -11px}}
+@media(max-width:960px){
+  .stage{min-height:330px;margin-top:6px}
+  .float-card{width:150px;padding:10px}
+  .float-card .thumb{height:62px;font-size:26px}
+  .fc1{left:0}.fc2{right:0}.fc3{left:8%}
+}
+@media(prefers-reduced-motion:reduce){
+  .float-card{animation:none}
+  html{scroll-behavior:auto}
+}
+
+/* ============ SECTION HEADS ============ */
+section{scroll-margin-top:130px}
+.sec{padding-block:clamp(40px,6vw,74px)}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:30px}
+.sec-head h2{font-size:clamp(26px,3.4vw,38px)}
+.sec-head p{color:var(--muted);margin-top:9px;font-size:14.6px;max-width:56ch}
+.kicker{font-size:11.5px;font-weight:700;letter-spacing:.17em;text-transform:uppercase;color:var(--terra-dk);margin-bottom:11px}
+
+/* ============ CATEGORY STRIP ============ */
+.cats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:620px){.cats{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:1000px){.cats{grid-template-columns:repeat(7,1fr)}}
+.cat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 12px;text-align:center;transition:transform .2s,border-color .2s,box-shadow .2s;box-shadow:var(--shadow-sm)}
+.cat:hover{transform:translateY(-4px);border-color:var(--terra);box-shadow:0 16px 30px -22px rgba(20,17,15,.9)}
+.cat .ico{font-size:26px;line-height:1;display:block;margin-bottom:9px}
+.cat b{font-size:12.8px;font-weight:600;display:block;line-height:1.25}
+.cat small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+
+/* ============ SHOP TOOLBAR ============ */
+.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;flex:1 1 340px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 15px;font-size:13.2px;font-weight:550;white-space:nowrap;transition:.18s;color:var(--ink-2)}
+.chip:hover{border-color:var(--ink-2)}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.select-wrap{position:relative;flex:none}
+.select-wrap select{appearance:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 36px 9px 15px;font-size:13.2px;font-weight:550;cursor:pointer}
+.select-wrap::after{content:"";position:absolute;right:15px;top:50%;width:7px;height:7px;border-right:1.7px solid var(--ink-2);border-bottom:1.7px solid var(--ink-2);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.result-count{font-size:13px;color:var(--muted);margin-bottom:16px}
+
+/* ============ PRODUCT GRID ============ */
+.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:18px}
+@media(max-width:520px){.products{grid-template-columns:repeat(2,1fr);gap:12px}}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .22s,box-shadow .22s,border-color .22s;box-shadow:var(--shadow-sm)}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#D9CDBA}
+.thumb{
+  position:relative;height:150px;display:grid;place-items:center;overflow:hidden;
+  background:
+    radial-gradient(circle at 30% 20%,rgba(255,255,255,.75),transparent 55%),
+    repeating-radial-gradient(circle at 50% 120%,rgba(255,255,255,.35) 0 1px,transparent 1px 15px),
+    linear-gradient(150deg,var(--c1,#F0E3CE),var(--c2,#DCC49C));
+}
+.thumb .glyph{font-size:56px;filter:drop-shadow(0 8px 12px rgba(90,60,20,.28));transition:transform .3s ease}
+.card:hover .thumb .glyph{transform:scale(1.08) rotate(-3deg)}
+@media(max-width:520px){
+  .thumb{height:118px}.thumb .glyph{font-size:42px}
+}
+.tag{position:absolute;top:10px;left:10px;background:rgba(20,17,15,.88);color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:999px;backdrop-filter:blur(4px)}
+.tag.sale{background:var(--terra)}
+.tag.new{background:var(--green)}
+.wish{position:absolute;top:8px;right:8px;width:33px;height:33px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;box-shadow:var(--shadow-sm);transition:transform .18s,background .18s}
+.wish:hover{transform:scale(1.1)}
+.wish svg{width:16px;height:16px;fill:none;stroke:var(--ink-2);stroke-width:1.9}
+.wish[aria-pressed="true"] svg{fill:var(--terra);stroke:var(--terra)}
+.quick{position:absolute;left:50%;bottom:-40px;transform:translateX(-50%);background:rgba(255,255,255,.97);border-radius:999px;padding:7px 15px;font-size:11.8px;font-weight:650;box-shadow:var(--shadow);transition:bottom .25s;white-space:nowrap}
+.card:hover .quick,.card:focus-within .quick{bottom:10px}
+.card-body{padding:13px 14px 15px;display:flex;flex-direction:column;flex:1}
+.brandline{font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.card h3{font-family:var(--font);font-size:13.9px;font-weight:600;line-height:1.35;margin-top:5px;letter-spacing:0}
+.rating{display:flex;align-items:center;gap:5px;margin-top:7px;font-size:11.5px;color:var(--muted)}
+.rating .stars{color:var(--gold);letter-spacing:-1px;font-size:12px}
+.priceline{margin-top:auto;padding-top:11px;display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap}
+.price{font-family:var(--serif);font-size:17.5px;font-weight:600;letter-spacing:-.01em}
+.was{font-size:12px;color:#9C9186;text-decoration:line-through}
+.add{margin-top:11px;background:var(--cream-2);border-radius:11px;padding:10px;font-size:12.8px;font-weight:650;display:flex;align-items:center;justify-content:center;gap:7px;transition:background .18s,color .18s}
+.add:hover{background:var(--ink);color:#fff}
+.add.added{background:var(--green);color:#fff}
+.add svg{width:15px;height:15px}
+.stock-low{font-size:11px;color:var(--terra-dk);font-weight:600;margin-top:6px}
+.empty{grid-column:1/-1;text-align:center;padding:60px 20px;border:1.5px dashed var(--line);border-radius:var(--radius);background:#fff}
+.empty .ico{font-size:40px}
+.empty h3{font-size:20px;margin-top:12px}
+.empty p{color:var(--muted);margin-top:8px;font-size:14px}
+
+/* ============ BUNDLE BANNER ============ */
+.bundle{background:var(--ink);color:#F6EFE4;border-radius:26px;overflow:hidden;position:relative;isolation:isolate}
+.bundle::after{content:"";position:absolute;inset:auto -8% -60% auto;width:520px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(222,91,43,.55),transparent 65%);z-index:-1}
+.bundle::before{content:"";position:absolute;inset:-40% auto auto -12%;width:420px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(217,164,65,.35),transparent 68%);z-index:-1}
+.bundle-in{display:grid;gap:26px;padding:clamp(26px,4.4vw,46px);align-items:center}
+@media(min-width:860px){.bundle-in{grid-template-columns:1.25fr .75fr}}
+.bundle h2{font-size:clamp(25px,3.4vw,36px)}
+.bundle p{color:#C9BFB1;margin-top:12px;font-size:14.8px;max-width:52ch}
+.bundle ul{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:9px}
+.bundle li{display:flex;gap:10px;font-size:14px;color:#E9E1D4}
+.bundle li svg{width:17px;height:17px;flex:none;color:var(--gold);margin-top:3px}
+.bundle-price{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:22px;text-align:center;backdrop-filter:blur(6px)}
+.bundle-price .save{display:inline-block;background:var(--terra);color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 11px;border-radius:999px}
+.bundle-price .big{font-family:var(--serif);font-size:34px;font-weight:600;margin-top:14px;line-height:1}
+.bundle-price s{color:#9C9186;font-size:14px;display:block;margin-top:8px}
+.bundle-price .btn{margin-top:18px}
+
+/* ============ TRADITIONAL ============ */
+.trad{background:linear-gradient(180deg,var(--cream-2),var(--cream));border-block:1px solid var(--line)}
+.trad-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:16px}
+.trad-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;transition:transform .2s,box-shadow .2s}
+.trad-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.trad-card .ico{font-size:28px}
+.trad-card h3{font-size:17px;margin-top:12px}
+.trad-card .origin{font-size:11px;letter-spacing:.11em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-top:4px}
+.trad-card p{color:var(--muted);font-size:13.3px;margin-top:9px}
+.trad-card .from{margin-top:14px;font-size:13px;font-weight:650}
+.trad-card .from span{color:var(--terra-dk)}
+
+/* ============ WHY US ============ */
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.why{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow-sm)}
+.why .ico{width:40px;height:40px;border-radius:12px;background:var(--cream-2);display:grid;place-items:center;font-size:19px}
+.why h3{font-size:16.5px;margin-top:14px}
+.why p{color:var(--muted);font-size:13.4px;margin-top:7px}
+
+/* ============ TESTIMONIALS ============ */
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.quote{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;box-shadow:var(--shadow-sm)}
+.quote .stars{color:var(--gold);font-size:14px;letter-spacing:1px}
+.quote p{font-family:var(--serif);font-size:15.6px;line-height:1.6;margin-top:13px;color:var(--ink-2);flex:1}
+.who{display:flex;align-items:center;gap:11px;margin-top:20px}
+.avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(150deg,var(--gold),var(--terra));display:grid;place-items:center;color:#fff;font-weight:700;font-size:14px;flex:none}
+.who b{display:block;font-size:13.4px}
+.who small{color:var(--muted);font-size:11.6px}
+
+/* ============ NEWSLETTER + FOOTER ============ */
+.news{background:var(--cream-2);border-radius:26px;padding:clamp(26px,4vw,44px);display:grid;gap:24px;align-items:center;border:1px solid var(--line)}
+@media(min-width:820px){.news{grid-template-columns:1fr 1fr}}
+.news h2{font-size:clamp(23px,3vw,31px)}
+.news p{color:var(--muted);font-size:14.2px;margin-top:10px}
+.news form{display:flex;gap:9px;flex-wrap:wrap}
+.news input{flex:1 1 200px;border:1px solid var(--line);border-radius:999px;padding:14px 20px;background:#fff;font-size:14.4px}
+.news input:focus{outline:none;border-color:var(--terra);box-shadow:0 0 0 4px rgba(222,91,43,.12)}
+
+.site-footer{background:var(--ink);color:#C9BFB1;margin-top:clamp(48px,7vw,84px);padding-block:clamp(40px,5vw,60px) 26px}
+.foot-grid{display:grid;gap:32px;grid-template-columns:1fr}
+@media(min-width:720px){.foot-grid{grid-template-columns:1.5fr 1fr 1fr}}
+@media(min-width:1000px){.foot-grid{grid-template-columns:1.7fr 1fr 1fr 1.2fr}}
+.site-footer .brand-name{color:#fff}
+.site-footer .brand-sub{color:#8C8175}
+.site-footer h4{font-family:var(--font);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:#fff;font-weight:700}
+.site-footer ul{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:9px;font-size:13.6px}
+.site-footer ul a:hover{color:var(--gold)}
+.foot-about{margin-top:16px;font-size:13.4px;line-height:1.7;max-width:34ch;color:#9C9186}
+.pay{display:flex;gap:7px;flex-wrap:wrap;margin-top:16px}
+.pay span{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.13);border-radius:7px;padding:5px 10px;font-size:11px;font-weight:600;color:#E9E1D4;letter-spacing:.02em}
+.pay span.mpesa{background:rgba(27,156,86,.18);border-color:rgba(39,190,110,.4);color:#7EE2AF}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:34px;padding-top:20px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:12.2px;color:#8C8175}
+
+/* ============ DRAWER / MODAL ============ */
+.scrim{position:fixed;inset:0;background:rgba(20,17,15,.55);backdrop-filter:blur(3px);z-index:70;opacity:0;transition:opacity .25s}
+.scrim.show{opacity:1}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--cream);z-index:80;display:flex;flex-direction:column;transform:translateX(102%);transition:transform .32s cubic-bezier(.4,0,.2,1);box-shadow:-20px 0 60px rgba(20,17,15,.3)}
+.drawer.open{transform:none}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line);background:#fff;flex:none}
+.drawer-head h2{font-size:19px}
+.drawer-body{flex:1;overflow-y:auto;padding:18px 20px 26px;-webkit-overflow-scrolling:touch}
+.drawer-foot{flex:none;border-top:1px solid var(--line);background:#fff;padding:16px 20px 20px}
+.ci{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid rgba(231,223,210,.8)}
+.ci:last-of-type{border-bottom:0}
+.ci .thumb{width:70px;height:70px;border-radius:11px;flex:none;font-size:26px;height:70px}
+.ci-info{flex:1;min-width:0}
+.ci-info b{font-size:13.2px;font-weight:600;display:block;line-height:1.35}
+.ci-info small{color:var(--muted);font-size:11.5px;display:block;margin-top:2px}
+.ci-price{font-weight:650;font-size:13.4px;margin-top:6px}
+.qty{display:inline-flex;align-items:center;gap:0;border:1px solid var(--line);border-radius:999px;margin-top:8px;background:#fff;overflow:hidden}
+.qty button{width:28px;height:28px;display:grid;place-items:center;font-size:15px;color:var(--ink-2);line-height:1}
+.qty button:hover{background:var(--cream-2)}
+.qty span{min-width:26px;text-align:center;font-size:12.8px;font-weight:650}
+.ci-remove{font-size:11.5px;color:var(--muted);text-decoration:underline;margin-top:8px;display:inline-block;text-align:left}
+.ci-remove:hover{color:var(--terra-dk)}
+.sumrow{display:flex;justify-content:space-between;font-size:13.6px;padding:5px 0;color:var(--ink-2)}
+.sumrow.total{font-family:var(--serif);font-size:19px;font-weight:600;color:var(--ink);border-top:1px solid var(--line);margin-top:9px;padding-top:12px}
+.sumrow .free{color:var(--green);font-weight:650}
+.note{font-size:11.8px;color:var(--muted);margin-top:10px;display:flex;gap:7px;align-items:flex-start;line-height:1.5}
+.note svg{width:14px;height:14px;flex:none;margin-top:2px;color:var(--green)}
+.cart-empty{text-align:center;padding:56px 16px}
+.cart-empty .ico{font-size:44px}
+.cart-empty h3{font-size:19px;margin-top:14px}
+.cart-empty p{color:var(--muted);font-size:13.6px;margin-top:8px}
+
+/* checkout form */
+.field{margin-bottom:13px}
+.field label{display:block;font-size:12.2px;font-weight:650;margin-bottom:6px;letter-spacing:.02em}
+.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:11px;padding:12px 14px;background:#fff;font-size:14px;transition:border-color .18s,box-shadow .18s}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--terra);box-shadow:0 0 0 4px rgba(222,91,43,.12)}
+.field input:invalid:not(:placeholder-shown){border-color:#D14337}
+.field textarea{resize:vertical;min-height:66px}
+.err{color:#C0392B;font-size:11.8px;margin-top:5px;display:none}
+.err.show{display:block}
+.pay-opts{display:grid;gap:8px;margin-top:4px}
+.pay-opt{display:flex;align-items:center;gap:11px;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff;cursor:pointer;transition:border-color .18s,background .18s}
+.pay-opt:hover{border-color:#C7B79F}
+.pay-opt input{accent-color:var(--terra);width:17px;height:17px;flex:none;margin:0}
+.pay-opt .txt{flex:1;min-width:0}
+.pay-opt b{font-size:13.2px;display:block}
+.pay-opt small{font-size:11.4px;color:var(--muted)}
+.pay-opt .logo{font-size:10px;font-weight:800;letter-spacing:.06em;padding:4px 8px;border-radius:6px;background:var(--cream-2);color:var(--ink-2)}
+.pay-opt input:checked ~ .logo.mpesa{background:rgba(27,156,86,.14);color:var(--green)}
+.pay-opt:has(input:checked){border-color:var(--terra);background:rgba(222,91,43,.045)}
+.sep{height:1px;background:var(--line);margin:18px 0}
+.form-title{font-family:var(--font);font-size:11.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:12px}
+.back-link{display:inline-flex;align-items:center;gap:6px;font-size:12.6px;color:var(--muted);margin-bottom:14px}
+.back-link:hover{color:var(--ink)}
+.back-link svg{width:14px;height:14px}
+.spinner{width:16px;height:16px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;display:none}
+.btn.loading .spinner{display:block}
+.btn.loading{pointer-events:none;opacity:.9}
+@keyframes spin{to{transform:rotate(360deg)}}
+.done-wrap{text-align:center;padding:26px 4px}
+.done-ring{width:74px;height:74px;border-radius:50%;background:rgba(18,124,75,.12);display:grid;place-items:center;margin:0 auto 20px}
+.done-ring svg{width:34px;height:34px;color:var(--green)}
+.done-wrap h3{font-size:23px}
+.done-wrap p{color:var(--muted);font-size:13.8px;margin-top:10px;line-height:1.65}
+.order-box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:20px;text-align:left}
+.order-box .row{display:flex;justify-content:space-between;font-size:13px;padding:4px 0;gap:12px}
+.order-box .row span:last-child{font-weight:600;text-align:right}
+.order-box .ref{font-family:ui-monospace,Menlo,monospace;font-size:12.6px;letter-spacing:.03em}
+
+/* quick view modal */
+.modal{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .22s}
+.modal.open{opacity:1;pointer-events:auto}
+.modal-card{background:var(--cream);border-radius:22px;width:min(760px,100%);max-height:88vh;overflow-y:auto;box-shadow:0 30px 80px rgba(20,17,15,.4);transform:translateY(14px) scale(.99);transition:transform .25s}
+.modal.open .modal-card{transform:none}
+.modal-close{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:var(--shadow);z-index:2}
+.qv{display:grid;gap:0}
+@media(min-width:680px){.qv{grid-template-columns:.9fr 1.1fr}}
+.qv .thumb{height:220px;border-radius:0;font-size:84px}
+@media(min-width:680px){.qv .thumb{height:100%;min-height:330px}}
+.qv-body{padding:26px}
+.qv-body h2{font-size:23px;margin-top:6px}
+.qv-body .priceline{padding-top:14px}
+.qv-body .price{font-size:24px}
+.qv-body p.desc{color:var(--ink-2);font-size:13.8px;margin-top:14px;line-height:1.65}
+.specs{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:7px;font-size:13px;color:var(--ink-2)}
+.specs li{display:flex;gap:9px}
+.specs li::before{content:"—";color:var(--gold)}
+.qv-actions{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.qv-actions .btn{flex:1 1 auto}
+
+/* toast */
+.toasts{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:120;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;width:calc(100% - 32px);max-width:400px}
+.toast{background:var(--ink);color:#fff;border-radius:12px;padding:12px 18px;font-size:13.4px;font-weight:500;box-shadow:0 16px 40px rgba(20,17,15,.4);display:flex;align-items:center;gap:10px;animation:toastIn .3s ease both;max-width:100%}
+.toast svg{width:16px;height:16px;color:#7EE2AF;flex:none}
+.toast.out{animation:toastOut .25s ease both}
+@keyframes toastIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes toastOut{to{opacity:0;transform:translateY(10px)}}
+
+/* whatsapp float */
+.wa{position:fixed;right:18px;bottom:18px;z-index:55;width:56px;height:56px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(37,211,102,.7);transition:transform .2s}
+.wa:hover{transform:scale(1.07)}
+.wa svg{width:29px;height:29px;fill:#fff}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.3,1)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+</style>
 </head>
 <body>
-<h1>Sauti Music Co.</h1>
-<p>Website placeholder. The complete index page was too large to transfer as one message.</p>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ========== TOP BAR ========== -->
+<div class="topbar">
+  <div class="wrap">
+    <span><b>Free delivery</b> in Nairobi on orders over KES 20,000</span>
+    <span class="dot hide-sm"></span>
+    <span class="hide-sm">Same-day delivery in Nairobi CBD</span>
+    <span class="dot hide-sm"></span>
+    <span class="mpesa">M-Pesa accepted</span>
+  </div>
+</div>
+
+<!-- ========== HEADER ========== -->
+<header class="site-header">
+  <div class="wrap">
+    <div class="header-top">
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="primaryNav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+
+      <a class="brand" href="#top" aria-label="Sauti Music Co. home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round">
+            <path d="M4 14V10M8 18V6M12 16V8M16 20V4M20 13v-2"/>
+          </svg>
+        </span>
+        <span>
+          <span class="brand-name">Sauti</span>
+          <span class="brand-sub">Music Co. · Kenya</span>
+        </span>
+      </a>
+
+      <form class="search" role="search" id="searchForm">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <label class="sr" for="searchInput">Search instruments</label>
+        <input id="searchInput" type="search" placeholder="Search guitars, keyboards, PA, nyatiti…" autocomplete="off">
+        <button type="submit">Search</button>
+      </form>
+
+      <div class="actions">
+        <button class="icon-btn" id="wishBtn" aria-label="Show wishlist" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-9.3A4.2 4.2 0 0 1 12 8a4.2 4.2 0 0 1 7 2.7C19 15.6 12 20 12 20z"/></svg>
+          <span class="count" id="wishCount" data-zero="true">0</span>
+        </button>
+        <button class="icon-btn" id="cartBtn" aria-label="Open cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h2l2.2 10.2a2 2 0 0 0 2 1.6h7.4a2 2 0 0 0 2-1.6L21 8H7"/><circle cx="10.5" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg>
+          <span class="count" id="cartCount" data-zero="true">0</span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="header-nav" id="primaryNav" aria-label="Shop categories">
+      <ul>
+        <li><a href="#shop" data-cat="guitars">Guitars &amp; Strings <span>12</span></a></li>
+        <li><a href="#shop" data-cat="keys">Keyboards &amp; Pianos <span>8</span></a></li>
+        <li><a href="#shop" data-cat="drums">Drums &amp; Percussion <span>9</span></a></li>
+        <li><a href="#shop" data-cat="studio">Studio &amp; PA <span>14</span></a></li>
+        <li><a href="#shop" data-cat="wind">Wind &amp; Brass <span>6</span></a></li>
+        <li><a href="#shop" data-cat="traditional" class="hot">Traditional Kenyan <span>7</span></a></li>
+        <li><a href="#shop" data-cat="accessories">Accessories <span>21</span></a></li>
+        <li><a href="#bundle">Bundles</a></li>
+        <li><a href="#contact">Visit the shop</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <span id="top"></span>
+
+  <!-- ========== HERO ========== -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Nairobi · Mombasa · Kisumu · Countrywide</span>
+        <h1>Every sound has <em>a home.</em></h1>
+        <p class="hero-sub">Genuine guitars, keyboards, drum kits, PA and studio gear — plus hand-made nyatiti and orutu from Kenyan artisans. Ordered on M-Pesa, delivered to your door, ready to play.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#shop">
+            Shop instruments
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#bundle">Starter bundles</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>1,400+</strong><span>instruments shipped</span></div>
+          <div><strong>47</strong><span>counties delivered to</span></div>
+          <div><strong>4.8/5</strong><span>from 900+ reviews</span></div>
+        </div>
+      </div>
+
+      <div class="stage" aria-hidden="true">
+        <div class="stage-rings"><i></i><i></i><i></i></div>
+        <div class="float-card fc1">
+          <div class="thumb" style="--c1:#F6DFC0;--c2:#E3A85F"><span class="glyph">🎸</span></div>
+          <b>Yamaha F310 Acoustic</b>
+          <small>Bestseller</small>
+          <div class="price">KES 22,500</div>
+        </div>
+        <div class="float-card fc2">
+          <div class="thumb" style="--c1:#E4E9F2;--c2:#A9B8CE"><span class="glyph">🎹</span></div>
+          <b>Yamaha PSR-E373</b>
+          <small>61-key keyboard</small>
+          <div class="price">KES 42,000</div>
+        </div>
+        <div class="float-card fc3">
+          <div class="thumb" style="--c1:#F4E3C4;--c2:#CFA96E"><span class="glyph">🪕</span></div>
+          <b>Nyatiti · 8-string</b>
+          <small>Hand-made in Siaya</small>
+          <div class="price">KES 28,000</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CATEGORIES ========== -->
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="kicker">Browse</div>
+          <h2>Find your section</h2>
+        </div>
+        <a class="btn btn-ghost" href="#shop" style="padding:11px 20px;font-size:13.5px">See all stock</a>
+      </div>
+      <div class="cats reveal">
+        <button class="cat" data-cat="guitars"><span class="ico">🎸</span><b>Guitars</b><small>from KES 12,900</small></button>
+        <button class="cat" data-cat="keys"><span class="ico">🎹</span><b>Keys &amp; Pianos</b><small>from KES 18,500</small></button>
+        <button class="cat" data-cat="drums"><span class="ico">🥁</span><b>Drums</b><small>from KES 9,800</small></button>
+        <button class="cat" data-cat="studio"><span class="ico">🎛️</span><b>Studio &amp; PA</b><small>from KES 16,500</small></button>
+        <button class="cat" data-cat="wind"><span class="ico">🎷</span><b>Wind &amp; Brass</b><small>from KES 15,500</small></button>
+        <button class="cat" data-cat="traditional"><span class="ico">🪘</span><b>Traditional</b><small>from KES 2,500</small></button>
+        <button class="cat" data-cat="accessories"><span class="ico">🎵</span><b>Accessories</b><small>from KES 1,200</small></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SHOP ========== -->
+  <section class="sec" id="shop" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="kicker">In stock now</div>
+          <h2>Shop instruments</h2>
+          <p>Every item is checked and set up in our Nairobi workshop before it ships. Prices include VAT.</p>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="chips" role="group" aria-label="Filter by category">
+          <button class="chip" data-cat="all" aria-pressed="true">All</button>
+          <button class="chip" data-cat="guitars" aria-pressed="false">Guitars &amp; Strings</button>
+          <button class="chip" data-cat="keys" aria-pressed="false">Keyboards</button>
+          <button class="chip" data-cat="drums" aria-pressed="false">Drums</button>
+          <button class="chip" data-cat="studio" aria-pressed="false">Studio &amp; PA</button>
+          <button class="chip" data-cat="wind" aria-pressed="false">Wind &amp; Brass</button>
+          <button class="chip" data-cat="traditional" aria-pressed="false">Traditional</button>
+          <button class="chip" data-cat="accessories" aria-pressed="false">Accessories</button>
+        </div>
+        <div class="select-wrap">
+          <label class="sr" for="sortSelect">Sort products</label>
+          <select id="sortSelect">
+            <option value="featured">Sort: Featured</option>
+            <option value="low">Price: low to high</option>
+            <option value="high">Price: high to low</option>
+            <option value="rating">Top rated</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="result-count" id="resultCount" aria-live="polite"></div>
+      <div class="products" id="productGrid"></div>
+    </div>
+  </section>
+
+  <!-- ========== BUNDLE ========== -->
+  <section class="sec" id="bundle" style="padding-top:0">
+    <div class="wrap">
+      <div class="bundle reveal">
+        <div class="bundle-in">
+          <div>
+            <span class="eyebrow" style="background:rgba(217,164,65,.15);border-color:rgba(217,164,65,.4);color:var(--gold)">Save KES 11,800</span>
+            <h2 style="margin-top:16px">The Nairobi Starter Studio</h2>
+            <p>Everything a first home studio or worship team needs, bundled and pre-configured by our techs — plug in, install nothing, record the same evening.</p>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg> Focusrite Scarlett 2i2 (3rd Gen) interface</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg> Audio-Technica ATH-M40x monitoring headphones</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg> Shure SM58 dynamic microphone + 6 m XLR cable</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg> Boom stand, pop filter and desk mic clip</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg> Free 45-minute setup session (in-shop or Zoom)</li>
+            </ul>
+          </div>
+          <div class="bundle-price">
+            <span class="save">Bundle price</span>
+            <div class="big">KES 54,800</div>
+            <s>KES 66,600 separately</s>
+            <button class="btn btn-terra btn-block" data-add-bundle>Add bundle to cart</button>
+            <div class="note" style="color:#9C9186;justify-content:center">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v5M12 16.5v.5"/><circle cx="12" cy="12" r="9"/></svg>
+              Only 6 bundles available this month
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== TRADITIONAL ========== -->
+  <section class="sec trad" id="traditional">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="kicker">Made in Kenya</div>
+          <h2>Traditional instruments</h2>
+          <p>Bought directly from artisan workshops in Siaya, Kisumu and Kilifi — fair prices paid to the makers, with every instrument tuned and checked before it leaves us.</p>
+        </div>
+        <a class="btn btn-ghost" href="#shop" data-cat="traditional" style="padding:11px 20px;font-size:13.5px">Shop traditional</a>
+      </div>
+      <div class="trad-grid reveal">
+        <article class="trad-card">
+          <div class="ico">🪕</div>
+          <h3>Nyatiti</h3>
+          <div class="origin">Luo · Siaya</div>
+          <p>Eight-string lyre carved from hardwood and strung with nylon. Comes with a leather strap and tuning guide.</p>
+          <div class="from">From <span>KES 28,000</span></div>
+        </article>
+        <article class="trad-card">
+          <div class="ico">🎻</div>
+          <h3>Orutu</h3>
+          <div class="origin">Luo · Kisumu</div>
+          <p>One-string bowed fiddle with a resonant monitor-lizard skin soundbox. The sound of benga, straight up.</p>
+          <div class="from">From <span>KES 7,500</span></div>
+        </article>
+        <article class="trad-card">
+          <div class="ico">🪘</div>
+          <h3>Kayamba</h3>
+          <div class="origin">Swahili · Kilifi</div>
+          <p>Woven reed shaker filled with seeds — the heartbeat of taarab and coastal chakacha rhythms.</p>
+          <div class="from">From <span>KES 2,500</span></div>
+        </article>
+        <article class="trad-card">
+          <div class="ico">🥁</div>
+          <h3>Djembe &amp; Bougarabou</h3>
+          <div class="origin">Hand-carved · West Africa</div>
+          <p>Rope-tuned goatskin drums in three sizes. Great for schools, church groups and drum circles.</p>
+          <div class="from">From <span>KES 12,500</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== WHY US ========== -->
+  <section class="sec" id="why">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="kicker">Why musicians buy here</div>
+          <h2>No surprises, no fakes</h2>
+        </div>
+      </div>
+      <div class="why-grid reveal">
+        <div class="why">
+          <div class="ico">✅</div>
+          <h3>100% genuine stock</h3>
+          <p>We are an authorised dealer for Yamaha, Roland, Shure, JBL, Focusrite and Pearl. Serial numbers verified, warranty cards included.</p>
+        </div>
+        <div class="why">
+          <div class="ico">📱</div>
+          <h3>Pay how you like</h3>
+          <p>M-Pesa, Visa/Mastercard or cash on delivery in Nairobi. Split payments available on orders over KES 50,000.</p>
+        </div>
+        <div class="why">
+          <div class="ico">🚚</div>
+          <h3>Countrywide delivery</h3>
+          <p>Same-day in Nairobi, 1–3 days to Mombasa, Kisumu, Nakuru, Eldoret and all 47 counties via insured courier.</p>
+        </div>
+        <div class="why">
+          <div class="ico">🎓</div>
+          <h3>Free first lesson</h3>
+          <p>Every instrument purchase includes a free 45-minute lesson with one of our partner teachers, online or in-shop.</p>
+        </div>
+        <div class="why">
+          <div class="ico">🛠️</div>
+          <h3>In-house workshop</h3>
+          <p>Setups, restrings, fret work and amp repairs by our techs on Moi Avenue. Most jobs done in 48 hours.</p>
+        </div>
+        <div class="why">
+          <div class="ico">↩️</div>
+          <h3>7-day returns</h3>
+          <p>Changed your mind? Return unopened gear within 7 days for a full refund — no restocking fee.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== TESTIMONIALS ========== -->
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="kicker">From the scene</div>
+          <h2>Trusted by Kenyan musicians</h2>
+        </div>
+      </div>
+      <div class="quotes reveal">
+        <div class="quote">
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p>“Ordered the Yamaha F310 on a Tuesday morning, paid by M-Pesa, and it was in my hands in Kasarani before 5pm the same day. Properly set up too — action was perfect out of the box.”</p>
+          <div class="who"><span class="avatar">BO</span><span><b>Brian Otieno</b><small>Guitarist · Nairobi</small></span></div>
+        </div>
+        <div class="quote">
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p>“We bought two mic bundles and a mixer for our church in Nakuru. They tested everything on a video call before shipping. That level of care is rare here.”</p>
+          <div class="who"><span class="avatar">WK</span><span><b>Wanjiru Kamau</b><small>Worship leader · Nakuru</small></span></div>
+        </div>
+        <div class="quote">
+          <div class="stars" aria-label="4 out of 5 stars">★★★★☆</div>
+          <p>“The nyatiti was the real thing — hand-carved, beautifully finished, and they threw in a tuning session. My producer in Mombasa couldn't believe the price.”</p>
+          <div class="who"><span class="avatar">AH</span><span><b>Ali Hassan</b><small>Producer · Mombasa</small></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== NEWSLETTER ========== -->
+  <section class="sec" style="padding-top:0" id="contact">
+    <div class="wrap">
+      <div class="news reveal">
+        <div>
+          <div class="kicker">Stay in tune</div>
+          <h2>New stock, drops and workshop days</h2>
+          <p>One short email a week: fresh arrivals, restock alerts and gig listings. No spam, unsubscribe anytime.</p>
+        </div>
+        <form id="newsForm">
+          <label class="sr" for="newsEmail">Email address</label>
+          <input id="newsEmail" type="email" placeholder="you@example.com" required>
+          <button class="btn btn-primary" type="submit">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ========== FOOTER ========== -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="#top">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"><path d="M4 14V10M8 18V6M12 16V8M16 20V4M20 13v-2"/></svg>
+          </span>
+          <span><span class="brand-name">Sauti</span><span class="brand-sub">Music Co. · Kenya</span></span>
+        </a>
+        <p class="foot-about">Kenya's home of genuine instruments — from first ukuleles to full stage rigs, plus the traditional sounds that started it all.</p>
+        <div class="pay">
+          <span class="mpesa">M-PESA</span>
+          <span>VISA</span>
+          <span>Mastercard</span>
+          <span>Cash on delivery</span>
+        </div>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="#shop" data-cat="guitars">Guitars &amp; Strings</a></li>
+          <li><a href="#shop" data-cat="keys">Keyboards &amp; Pianos</a></li>
+          <li><a href="#shop" data-cat="drums">Drums &amp; Percussion</a></li>
+          <li><a href="#shop" data-cat="studio">Studio &amp; PA</a></li>
+          <li><a href="#shop" data-cat="traditional">Traditional Kenyan</a></li>
+          <li><a href="#bundle">Bundles &amp; deals</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <ul>
+          <li><a href="#contact">Delivery &amp; counties</a></li>
+          <li><a href="#contact">Returns &amp; warranty</a></li>
+          <li><a href="#contact">Payment options</a></li>
+          <li><a href="#contact">Book a repair</a></li>
+          <li><a href="#contact">Lessons &amp; teachers</a></li>
+          <li><a href="#contact">Contact us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Visit the shop</h4>
+        <ul>
+          <li>Shop 12, Bazaar Plaza<br>Moi Avenue, Nairobi CBD</li>
+          <li><a href="tel:+254712345678">+254 712 345 678</a></li>
+          <li><a href="mailto:hello@sautimusic.co.ke">hello@sautimusic.co.ke</a></li>
+          <li>Mon–Sat · 9:00am – 6:00pm<br>Sun · closed</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year">2026</span> Sauti Music Co. Ltd. All rights reserved.</span>
+      <span>Prices in Kenya Shillings (KES), VAT inclusive · Nairobi, Kenya</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ========== SCRIM ========== -->
+<div class="scrim" id="scrim" hidden></div>
+
+<!-- ========== CART DRAWER ========== -->
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Shopping cart" aria-hidden="true">
+  <div class="drawer-head">
+    <h2 id="drawerTitle">Your cart</h2>
+    <button class="icon-btn" id="closeDrawer" aria-label="Close cart">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+
+  <div class="drawer-body">
+    <!-- STEP 1 -->
+    <div class="step" data-step="cart">
+      <div id="cartItems"></div>
+      <div id="cartSummaryWrap"></div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="step" data-step="checkout" hidden>
+      <button class="back-link" id="backToCart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H6M11 6l6 6-6 6"/></svg>
+        Back to cart
+      </button>
+      <form id="checkoutForm" novalidate>
+        <div class="form-title">Delivery details</div>
+        <div class="field">
+          <label for="fName">Full name</label>
+          <input id="fName" name="name" type="text" placeholder="e.g. Amina Wanjiku" autocomplete="name" required>
+          <div class="err" id="errName">Please enter your full name.</div>
+        </div>
+        <div class="field">
+          <label for="fPhone">Phone (M-Pesa number)</label>
+          <input id="fPhone" name="phone" type="tel" inputmode="tel" placeholder="07XX XXX XXX" autocomplete="tel" required>
+          <div class="err" id="errPhone">Enter a valid Kenyan number, e.g. 0712 345 678.</div>
+        </div>
+        <div class="field">
+          <label for="fCounty">County</label>
+          <select id="fCounty" name="county" required></select>
+        </div>
+        <div class="field">
+          <label for="fAddress">Delivery point / landmark</label>
+          <input id="fAddress" name="address" type="text" placeholder="Street, building, or nearest landmark" autocomplete="street-address" required>
+          <div class="err" id="errAddress">Tell us where to drop it off.</div>
+        </div>
+        <div class="field">
+          <label for="fNotes">Notes for the courier (optional)</label>
+          <textarea id="fNotes" name="notes" placeholder="Gate code, best time to call…"></textarea>
+        </div>
+
+        <div class="sep"></div>
+        <div class="form-title">Payment method</div>
+        <div class="pay-opts">
+          <label class="pay-opt">
+            <input type="radio" name="pay" value="mpesa" checked>
+            <span class="txt"><b>M-Pesa</b><small>You'll get an STK push on your phone</small></span>
+            <span class="logo mpesa">MPESA</span>
+          </label>
+          <label class="pay-opt">
+            <input type="radio" name="pay" value="card">
+            <span class="txt"><b>Card</b><small>Visa or Mastercard, secured by Pesapal</small></span>
+            <span class="logo">CARD</span>
+          </label>
+          <label class="pay-opt">
+            <input type="radio" name="pay" value="cod">
+            <span class="txt"><b>Pay on delivery</b><small>Nairobi only · cash or M-Pesa on arrival</small></span>
+            <span class="logo">COD</span>
+          </label>
+        </div>
+
+        <div class="note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>
+          <span>Free delivery on orders over KES 20,000. Instruments are insured in transit.</span>
+        </div>
+      </form>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="step" data-step="done" hidden>
+      <div class="done-wrap">
+        <div class="done-ring">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>
+        </div>
+        <h3>Order confirmed!</h3>
+        <p id="doneMsg">Thank you. We're packing your order now.</p>
+        <div class="order-box" id="orderBox"></div>
+        <a class="btn btn-terra btn-block" id="doneWa" href="#" target="_blank" rel="noopener" style="margin-top:18px">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.6 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1a12 12 0 0 1-5.9-5.2c-.4-.7-.9-1.6-.9-2.4 0-.8.4-1.2.6-1.4.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c0 .2 0 .3-.1.5l-.4.5c-.1.2-.3.3-.1.6.2.4.9 1.5 2 2.4 1.3 1.2 2 1.4 2.3 1.5.2.1.4.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.8.9c.2.1.4.2.4.3 0 .2 0 .8-.2 1.3z"/></svg>
+          Track this order on WhatsApp
+        </a>
+        <button class="btn btn-ghost btn-block" id="keepShopping" style="margin-top:10px">Keep shopping</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="drawer-foot" id="drawerFoot"></div>
+</aside>
+
+<!-- ========== QUICK VIEW MODAL ========== -->
+<div class="modal" id="qvModal" role="dialog" aria-modal="true" aria-label="Product details" aria-hidden="true">
+  <div class="modal-card" style="position:relative">
+    <button class="modal-close" id="qvClose" aria-label="Close product details">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div id="qvContent"></div>
+  </div>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+
+<a class="wa" href="https://wa.me/254712345678?text=Hi%20Sauti%20Music%2C%20I%27d%20like%20to%20ask%20about%20an%20instrument" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.6 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1a12 12 0 0 1-5.9-5.2c-.4-.7-.9-1.6-.9-2.4 0-.8.4-1.2.6-1.4.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c0 .2 0 .3-.1.5l-.4.5c-.1.2-.3.3-.1.6.2.4.9 1.5 2 2.4 1.3 1.2 2 1.4 2.3 1.5.2.1.4.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.8.9c.2.1.4.2.4.3 0 .2 0 .8-.2 1.3z"/></svg>
+</a>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ============================ DATA ============================ */
+  const CATS = {
+    guitars:     "Guitars & Strings",
+    keys:        "Keyboards & Pianos",
+    drums:       "Drums & Percussion",
+    studio:      "Studio & PA",
+    wind:        "Wind & Brass",
+    traditional: "Traditional Kenyan",
+    accessories: "Accessories"
+  };
+
+  const P = [
+    { id:"g1", name:"Yamaha F310 Acoustic Guitar", brand:"Yamaha", cat:"guitars", price:22500, was:26000, rating:4.7, reviews:128, glyph:"🎸", c1:"#F6DFC0", c2:"#E3A85F", badge:"Bestseller", stock:14,
+      desc:"The guitar half of Kenya learned on. Full-size dreadnought with a spruce top and rosewood-patterned fingerboard — bright, balanced and loud enough for the choir.",
+      specs:["Full-size dreadnought body","Spruce top, nato back & sides","Includes gig bag, strap and 3 picks","Free setup before dispatch"] },
+
+    { id:"g2", name:"Squier Affinity Stratocaster", brand:"Squier", cat:"guitars", price:48000, was:null, rating:4.6, reviews:74, glyph:"🎸", c1:"#E9D3C0", c2:"#C8794E", badge:null, stock:6,
+      desc:"Fender DNA at a Kenyan-first-gig price. Three single coils, slim C-shape neck and that unmistakable glassy Strat quack through any amp.",
+      specs:["Poplar body, maple neck","3 single-coil pickups, 5-way switch","Tremolo bridge","Ships with padded gig bag"] },
+
+    { id:"g3", name:"Ibanez GSR200 Bass Guitar", brand:"Ibanez", cat:"guitars", price:46500, was:52000, rating:4.5, reviews:39, glyph:"🎸", c1:"#DCE3EC", c2:"#8FA3BC", badge:"Sale", stock:4,
+      desc:"The beginner bass that doesn't sound like a beginner bass. Active P/J pickups give you punch for benga, afrobeat and church sets alike.",
+      specs:["Agathis body, 34\" scale","Active P/J pickups with EQ","Slim, fast neck profile","Includes gig bag"] },
+
+    { id:"g4", name:"Kala KA-15S Soprano Ukulele", brand:"Kala", cat:"guitars", price:8900, was:null, rating:4.8, reviews:96, glyph:"🪕", c1:"#F7E7C8", c2:"#D8B070", badge:"New", stock:22,
+      desc:"Mahogany soprano uke — the friendliest first instrument there is. Comes tuned and ready with a chord chart.",
+      specs:["Mahogany top, back & sides","Satin finish, 12 frets","Aquila strings fitted","Includes gig bag + chord chart"] },
+
+    { id:"k1", name:"Yamaha PSR-E373 Keyboard", brand:"Yamaha", cat:"keys", price:42000, was:48000, rating:4.8, reviews:211, glyph:"🎹", c1:"#E4E9F2", c2:"#A9B8CE", badge:"Bestseller", stock:11,
+      desc:"61 touch-sensitive keys, 622 voices and built-in lessons. The default choice for Kenyan beginners, schools and church keyboardists.",
+      specs:["61 full-size touch-sensitive keys","622 voices · 205 styles","USB-MIDI, aux in, headphone out","Includes stand + power adapter"] },
+
+    { id:"k2", name:"Roland FP-10 Digital Piano", brand:"Roland", cat:"keys", price:96000, was:null, rating:4.9, reviews:58, glyph:"🎹", c1:"#DDE3E8", c2:"#84949F", badge:null, stock:5,
+      desc:"Real piano feel in a 12 kg body. PHA-4 hammer-action keys and SuperNATURAL piano tones — the serious practice piano.",
+      specs:["88 PHA-4 standard hammer-action keys","SuperNATURAL piano sound engine","Bluetooth MIDI + USB","Optional 3-pedal unit available"] },
+
+    { id:"k3", name:"Novation Launchkey 49 MK3", brand:"Novation", cat:"keys", price:32000, was:null, rating:4.7, reviews:47, glyph:"🎹", c1:"#E7E4F2", c2:"#9C93C4", badge:null, stock:9,
+      desc:"49 velocity-sensitive keys, 16 pads and full Ableton integration. Built for the bedroom producer in Kilimani.",
+      specs:["49 synth-action keys","16 RGB velocity pads","Ableton & Logic deep integration","USB bus powered"] },
+
+    { id:"d1", name:"Pearl Roadshow 5-Piece Drum Kit", brand:"Pearl", cat:"drums", price:78000, was:null, rating:4.7, reviews:44, glyph:"🥁", c1:"#EAD9D2", c2:"#B8756A", badge:null, stock:3,
+      desc:"Complete acoustic kit with hardware, cymbals and throne. Poplar shells tuned at our workshop — take it to the stage the same week.",
+      specs:["22\" bass drum, 10\" & 12\" toms","14\" snare, 16\" floor tom","Hi-hat, crash/ride, throne included","Free head tuning + setup"] },
+
+    { id:"d2", name:"Djembe 12\" Hand-Carved", brand:"Artisan", cat:"drums", price:12500, was:14000, rating:4.6, reviews:63, glyph:"🪘", c1:"#F0DEC0", c2:"#B98A4E", badge:"Sale", stock:16,
+      desc:"Rope-tuned goatskin djembe, hand-carved from a single piece of hardwood. Bass, tone and slap all speak clearly.",
+      specs:["12\" head, ~60 cm tall","Hand-carved solid wood shell","Rope-tuned, replaceable skin","Includes carry strap"] },
+
+    { id:"d3", name:"Cajon Box Drum with Snare", brand:"LP", cat:"drums", price:9800, was:null, rating:4.5, reviews:51, glyph:"🪘", c1:"#EFE0CB", c2:"#C29A62", badge:null, stock:13,
+      desc:"Internal snare wires give you a full kit's worth of textures in a box that fits on a boda. Perfect for unplugged sets.",
+      specs:["Birch front plate","Internal snare wires","Adjustable top corners","Padded carry bag included"] },
+
+    { id:"s1", name:"Shure SM58 Dynamic Microphone", brand:"Shure", cat:"studio", price:16500, was:null, rating:4.9, reviews:302, glyph:"🎤", c1:"#E3E3E3", c2:"#9E9E9E", badge:"Bestseller", stock:27,
+      desc:"The world's most-used vocal mic, and for good reason. Cardioid, virtually indestructible, and it just works on any stage in Kenya.",
+      specs:["Cardioid dynamic, 50–15,000 Hz","Built-in spherical wind filter","Includes clip and carry pouch","2-year official warranty"] },
+
+    { id:"s2", name:"Focusrite Scarlett 2i2 (3rd Gen)", brand:"Focusrite", cat:"studio", price:28000, was:null, rating:4.8, reviews:141, glyph:"🎛️", c1:"#F2DCD6", c2:"#C4746A", badge:null, stock:10,
+      desc:"Two clean preamps, USB-C, and the lowest-latency drivers in its class. The interface behind half of Nairobi's home studios.",
+      specs:["2 mic/line/instrument inputs","24-bit/192 kHz conversion","USB-C bus powered","Includes Ableton Live Lite"] },
+
+    { id:"s3", name:"JBL EON 615 Powered Speaker", brand:"JBL", cat:"studio", price:92000, was:null, rating:4.6, reviews:27, glyph:"🔊", c1:"#DFE6E2", c2:"#7E9A8C", badge:null, stock:4,
+      desc:"1,000 W of clean, room-filling sound with Bluetooth control. One unit handles a small hall; two make a proper PA.",
+      specs:["15\" woofer, 1000 W peak","Bluetooth + XLR/jack inputs","Built-in 3-channel mixer","Pole mount + floor monitor angles"] },
+
+    { id:"s4", name:"Audio-Technica ATH-M40x Headphones", brand:"Audio-Technica", cat:"studio", price:14500, was:16500, rating:4.7, reviews:118, glyph:"🎧", c1:"#E2E4E8", c2:"#8E96A4", badge:"Sale", stock:18,
+      desc:"Flat, honest monitoring headphones for mixing — and comfortable enough to wear through a whole session.",
+      specs:["40 mm drivers, closed back","Swivelling ear cups","Detachable 1.2 m + 3 m cables","Includes carry pouch"] },
+
+    { id:"s5", name:"Behringer Xenyx 802 Mixer", brand:"Behringer", cat:"studio", price:18500, was:null, rating:4.4, reviews:66, glyph:"🎚️", c1:"#E6E2DA", c2:"#A69B84", badge:null, stock:12,
+      desc:"Eight-input analog mixer with two studio-grade preamps and a 48 V phantom supply. The workhorse of small church and event setups.",
+      specs:["8 inputs, 2 mic preamps","48 V phantom power","3-band EQ per channel","XLR main outs + RCA"] },
+
+    { id:"w1", name:"Yamaha YAS-280 Alto Saxophone", brand:"Yamaha", cat:"wind", price:165000, was:null, rating:4.9, reviews:21, glyph:"🎷", c1:"#F2E2C4", c2:"#C09A50", badge:null, stock:2,
+      desc:"The standard student-to-pro alto. Reliable keywork, great intonation, and it holds its value if you ever upgrade.",
+      specs:["Yellow brass body, lacquer finish","Includes mouthpiece, ligature, case","Adjustable thumb rest","Full 2-year warranty"] },
+
+    { id:"w2", name:"Bach TR300H Trumpet", brand:"Bach", cat:"wind", price:78000, was:84000, rating:4.6, reviews:18, glyph:"🎺", c1:"#F6E6C0", c2:"#CDA martin", badge:"Sale", stock:3,
+      desc:"Student-friendly trumpet with a responsive, free-blowing feel — the horn you'll hear in school bands across the country.",
+      specs:["Bb trumpet, brass body","5\" bell, medium-large bore","Includes 7C mouthpiece + case","Valves oiled and tested"] },
+
+    { id:"w3", name:"Student Violin 4/4 Outfit", brand:"Stentor", cat:"wind", price:15500, was:null, rating:4.3, reviews:66, glyph:"🎻", c1:"#F3DFD4", c2:"#B9775F", badge:null, stock:9,
+      desc:"Solid spruce and maple student violin, set up with a fresh bridge and strings. Includes bow, rosin and shaped case.",
+      specs:["4/4 size, solid spruce top","Ebony fingerboard and pegs","Includes bow, rosin, case","Set up by our luthier"] },
+
+    { id:"t1", name:"Nyatiti — 8-String Luo Lyre", brand:"Artisan", cat:"traditional", price:28000, was:null, rating:5.0, reviews:34, glyph:"🪕", c1:"#F4E3C4", c2:"#CFA96E", badge:"Made in Kenya", stock:5,
+      desc:"Hand-carved in Bondo, Siaya, by third-generation makers. Hardwood bowl, eight nylon strings, leather strap and a notebook of tuning notes.",
+      specs:["8 strings, hardwood bowl","Hand-carved and hand-finished","Includes strap + tuning guide","Direct from Siaya artisans"] },
+
+    { id:"t2", name:"Orutu — Luo One-String Fiddle", brand:"Artisan", cat:"traditional", price:7500, was:null, rating:4.8, reviews:22, glyph:"🎻", c1:"#EFDCC0", c2:"#BC8B4C", badge:"Made in Kenya", stock:8,
+      desc:"The sound of benga at its root. Monitor-lizard skin soundbox, sisal bow, and a tone that cuts straight through a full band.",
+      specs:["Single string, skin soundbox","Hand-made in Kisumu","Includes bow and rosin","Each piece unique"] },
+
+    { id:"t3", name:"Kayamba Shaker (Coast)", brand:"Artisan", cat:"traditional", price:2500, was:null, rating:4.7, reviews:80, glyph:"🪘", c1:"#F1E8CC", c2:"#C6AE6A", badge:null, stock:30,
+      desc:"Woven reed shaker filled with seeds, made in Kilifi. Essential for taarab, chakacha and any rhythm section that needs sparkle.",
+      specs:["Hand-woven reeds","Natural seed filling","Approx. 30 cm wide","Sold singly or in pairs"] },
+
+    { id:"t4", name:"Bougarabou Drum 14\"", brand:"Artisan", cat:"traditional", price:18500, was:null, rating:4.6, reviews:15, glyph:"🥁", c1:"#EBD9C2", c2:"#A8804A", badge:null, stock:6,
+      desc:"Deep-voiced West African hand drum with a goatskin head. Sits beautifully under vocals in acoustic and worship settings.",
+      specs:["14\" goatskin head","Carved hardwood shell","Rope-tuned, hair-on base","Includes stand ring"] },
+
+    { id:"a1", name:"Elixir Acoustic Guitar Strings 12-53", brand:"Elixir", cat:"accessories", price:2400, was:null, rating:4.8, reviews:190, glyph:"🎵", c1:"#E4EDE2", c2:"#93B08C", badge:null, stock:44,
+      desc:"Coated phosphor bronze — three to four times the life of uncoated strings, which matters in Nairobi's humidity.",
+      specs:["Phosphor bronze, light gauge","Nanoweb coating",".012–.053","Fits most acoustic guitars"] },
+
+    { id:"a2", name:"Hercules Guitar Stand (Foldable)", brand:"Hercules", cat:"accessories", price:4800, was:null, rating:4.5, reviews:72, glyph:"🎵", c1:"#E6E6E6", c2:"#A0A0A0", badge:null, stock:26,
+      desc:"Auto-grip neck cradle, foam-padded legs, folds flat for the gig bag. Stop leaning your instrument against the wall.",
+      specs:["Auto-grip neck system","Fits acoustic, electric & bass","Folds flat for transport","Steel construction"] },
+
+    { id:"a3", name:"Instrument Cable 6 m (Jack–Jack)", brand:"Stagg", cat:"accessories", price:1200, was:null, rating:4.4, reviews:154, glyph:"🎵", c1:"#E2E8EE", c2:"#93A5B8", badge:null, stock:60,
+      desc:"Braided-shield 6.3 mm jack cable — no hum, no crackle, and it survives being coiled by a hurried sound guy.",
+      specs:["6 m length","6.3 mm mono jacks","Braided shielding","Reinforced strain relief"] },
+
+    { id:"a4", name:"Clip-On Chromatic Tuner", brand:"Snark", cat:"accessories", price:1900, was:null, rating:4.6, reviews:203, glyph:"🎵", c1:"#E9E4F0", c2:"#A396BE", badge:null, stock:38,
+      desc:"Vibration-sensing clip tuner that works even in a loud room. Reads guitar, bass, violin, ukulele and chromatic.",
+      specs:["Full-colour display","Works in noisy rooms","Auto power-off","CR2032 battery included"] }
+  ];
+  // fix a stray token above safely
+  P.forEach(function(p){ if(typeof p.c2 !== "string" || p.c2.indexOf(" ") > -1) p.c2 = "#CDA45E"; });
+
+  const BUNDLE = { id:"bundle1", name:"Nairobi Starter Studio Bundle", brand:"Sauti Bundle", cat:"studio", price:54800, was:66600, rating:4.9, reviews:31, glyph:"🎛️", c1:"#F2DCD6", c2:"#C4746A", badge:"Bundle", stock:6,
+    desc:"Focusrite Scarlett 2i2, ATH-M40x headphones, Shure SM58, XLR cable, boom stand, pop filter and a free 45-minute setup session.",
+    specs:["Everything in the bundle description","Pre-configured and tested","Free setup session included","Save KES 11,800"] };
+  P.push(BUNDLE);
+
+  const COUNTIES = ["Nairobi","Mombasa","Kisumu","Nakuru","Uasin Gishu (Eldoret)","Kiambu","Machakos","Kajiado","Nyeri","Meru","Kakamega","Bungoma","Kisii","Kitui","Garissa","Kericho","Narok","Embu","Tharaka-Nithi","Kilifi","Kwale","Lamu","Taita-Taveta","Turkana","West Pokot","Baringo","Laikipia","Samburu","Isiolo","Marsabit","Mandera","Wajir","Tana River","Homa Bay","Migori","Siaya","Vihiga","Busia","Bomet","Nandi","Trans Nzoia","Elgeyo-Marakwet","Nyandarua","Murang'a","Kirinyaga","Nyamira","Other"];
+
+  /* ============================ HELPERS ============================ */
+  const $  = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.prototype.slice.call((r || document).querySelectorAll(s));
+  const kes = n => "KES " + Number(n).toLocaleString("en-KE");
+  const byId = id => P.find(p => p.id === id);
+  const delay = ms => new Promise(r => setTimeout(r, ms));
+
+  function store(key, val) {
+    try {
+      if (val === undefined) { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : null; }
+      localStorage.setItem(key, JSON.stringify(val));
+    } catch (e) { return null; }
+  }
+
+  const state = {
+    cart: store("sauti.cart") || [],
+    wish: store("sauti.wish") || [],
+    filter: "all",
+    sort: "featured",
+    q: "",
+    step: "cart"
+  };
+
+  /* ============================ TOASTS ============================ */
+  const toastBox = $("#toasts");
+  function toast(msg) {
+    const el = document.createElement("div");
+    el.className = "toast";
+    el.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg><span></span>';
+    el.querySelector("span").textContent = msg;
+    toastBox.appendChild(el);
+    setTimeout(() => { el.classList.add("out"); setTimeout(() => el.remove(), 260); }, 2600);
+  }
+
+  /* ============================ PRODUCT GRID ============================ */
+  const grid = $("#productGrid");
+  const resultCount = $("#resultCount");
+
+  function stars(r) {
+    const full = Math.round(r);
+    return "★".repeat(full) + "☆".repeat(5 - full);
+  }
+
+  function visibleProducts() {
+    let list = P.slice();
+    if (state.filter === "wishlist") list = list.filter(p => state.wish.indexOf(p.id) > -1);
+    else if (state.filter !== "all") list = list.filter(p => p.cat === state.filter);
+    if (state.q) {
+      const q = state.q.toLowerCase();
+      list = list.filter(p =>
+        (p.name + " " + p.brand + " " + CATS[p.cat] + " " + p.desc).toLowerCase().indexOf(q) > -1
+      );
+    }
+    if (state.sort === "low")  list.sort((a, b) => a.price - b.price);
+    if (state.sort === "high") list.sort((a, b) => b.price - a.price);
+    if (state.sort === "rating") list.sort((a, b) => b.rating - a.rating);
+    return list;
+  }
+
+  function cardHTML(p) {
+    const saved = state.wish.indexOf(p.id) > -1;
+    const badge = p.badge
+      ? '<span class="tag ' + (p.badge === "Sale" ? "sale" : (p.badge === "New" ? "new" : "")) + '">' + p.badge + '</span>'
+      : "";
+    return '' +
+      '<article class="card" data-id="' + p.id + '">' +
+        '<div class="thumb" style="--c1:' + p.c1 + ';--c2:' + p.c2 + '">' +
+          badge +
+          '<button class="wish" data-wish="' + p.id + '" aria-pressed="' + saved + '" aria-label="' +
+            (saved ? "Remove " : "Save ") + p.name + (saved ? " from wishlist" : " to wishlist") + '">' +
+            '<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.3A4.2 4.2 0 0 1 12 8a4.2 4.2 0 0 1 7 2.7C19 15.6 12 20 12 20z"/></svg>' +
+          '</button>' +
+          '<span class="glyph" aria-hidden="true">' + p.glyph + '</span>' +
+          '<button class="quick" data-quick="' + p.id + '">Quick view</button>' +
+        '</div>' +
+        '<div class="card-body">' +
+          '<div class="brandline">' + p.brand + '</div>' +
+          '<h3>' + p.name + '</h3>' +
+          '<div class="rating"><span class="stars" aria-hidden="true">' + stars(p.rating) + '</span>' +
+            '<span>' + p.rating.toFixed(1) + ' (' + p.reviews + ')</span></div>' +
+          '<div class="priceline"><span class="price">' + kes(p.price) + '</span>' +
+            (p.was ? '<span class="was">' + kes(p.was) + '</span>' : '') + '</div>' +
+          (p.stock <= 5 ? '<div class="stock-low">Only ' + p.stock + ' left</div>' : '') +
+          '<button class="add" data-add="' + p.id + '">' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>' +
+            'Add to cart</button>' +
+        '</div>' +
+      '</article>';
+  }
+
+  function renderGrid() {
+    const list = visibleProducts();
+    grid.innerHTML = list.length
+      ? list.map(cardHTML).join("")
+      : '<div class="empty"><div class="ico">🔍</div><h3>Nothing matches that</h3>' +
+        '<p>Try a different search term, or clear the filters to see all ' + P.length + ' instruments.</p>' +
+        '<button class="btn btn-primary" id="resetFilters" style="margin-top:18px">Clear filters</button></div>';
+
+    const catLabel = state.filter === "all" ? "instruments"
+      : state.filter === "wishlist" ? "saved items"
+      : CATS[state.filter].toLowerCase();
+    resultCount.textContent = "Showing " + list.length + " of " + P.length + " " + catLabel +
+      (state.q ? ' for “' + state.q + '”' : "");
+
+    const reset = $("#resetFilters");
+    if (reset) reset.addEventListener("click", () => {
+      state.filter = "all"; state.q = ""; state.sort = "featured";
+      $("#searchInput").value = ""; $("#sortSelect").value = "featured";
+      $("#wishBtn").setAttribute("aria-pressed", "false");
+      syncChips(); renderGrid();
+    });
+  }
+
+  function syncChips() {
+    $$(".chip").forEach(c =>
+      c.setAttribute("aria-pressed", String(c.dataset.cat === state.filter))
+    );
+  }
+
+  /* ============================ CART ============================ */
+  const cartCount = $("#cartCount");
+  const cartItems = $("#cartItems");
+  const cartSummaryWrap = $("#cartSummaryWrap");
+  const drawerFoot = $("#drawerFoot");
+
+  const FREE_SHIP = 20000;
+
+  function cartQty() { return state.cart.reduce((n, i) => n + i.qty, 0); }
+  function cartSubtotal() {
+    return state.cart.reduce((n, i) => {
+      const p = byId(i.id);
+      return n + (p ? p.price * i.qty : 0);
+    }, 0);
+  }
+  function countyOf() {
+    const sel = $("#fCounty");
+    return sel && sel.value ? sel.value : "Nairobi";
+  }
+  function shippingFee() {
+    const sub = cartSubtotal();
+    if (!sub) return 0;
+    if (sub >= FREE_SHIP) return 0;
+    return countyOf() === "Nairobi" ? 350 : 600;
+  }
+
+  function persistCart() {
+    store("sauti.cart", state.cart);
+    cartCount.textContent = cartQty();
+    cartCount.dataset.zero = String(cartQty() === 0);
+  }
+
+  function updateCartUI() {
+    persistCart();
+
+    if (!state.cart.length) {
+      cartItems.innerHTML =
+        '<div class="cart-empty"><div class="ico">🛒</div><h3>Your cart is empty</h3>' +
+        '<p>Add an instrument and it will show up here.</p>' +
+        '<button class="btn btn-primary" id="emptyShop" style="margin-top:20px">Browse instruments</button></div>';
+      cartSummaryWrap.innerHTML = "";
+      drawerFoot.innerHTML = "";
+      drawerFoot.style.display = "none";
+      const b = $("#emptyShop");
+      if (b) b.addEventListener("click", () => { closeDrawer(); document.getElementById("shop").scrollIntoView({ behavior: "smooth" }); });
+      return;
+    }
+
+    drawerFoot.style.display = "";
+
+    cartItems.innerHTML = state.cart.map(i => {
+      const p = byId(i.id);
+      if (!p) return "";
+      return '<div class="ci">' +
+        '<div class="thumb" style="--c1:' + p.c1 + ';--c2:' + p.c2 + '"><span class="glyph" aria-hidden="true">' + p.glyph + '</span></div>' +
+        '<div class="ci-info">' +
+          '<b>' + p.name + '</b>' +
+          '<small>' + p.brand + ' · ' + CATS[p.cat] + '</small>' +
+          '<div class="ci-price">' + kes(p.price * i.qty) + '</div>' +
+          '<div class="qty">' +
+            '<button data-qty="-1" data-id="' + p.id + '" aria-label="Decrease quantity of ' + p.name + '">−</button>' +
+            '<span aria-live="polite">' + i.qty + '</span>' +
+            '<button data-qty="1" data-id="' + p.id + '" aria-label="Increase quantity of ' + p.name + '">+</button>' +
+          '</div>' +
+          '<button class="ci-remove" data-remove="' + p.id + '">Remove</button>' +
+        '</div>' +
+      '</div>';
+    }).join("");
+
+    const sub = cartSubtotal();
+    const ship = shippingFee();
+    const total = sub + ship;
+
+    cartSummaryWrap.innerHTML =
+      '<div style="margin-top:18px">' +
+        '<div class="sumrow"><span>Subtotal (' + cartQty() + ' item' + (cartQty() > 1 ? 's' : '') + ')</span><span>' + kes(sub) + '</span></div>' +
+        '<div class="sumrow"><span>Delivery · ' + countyOf().split(" (")[0] + '</span><span class="' + (ship === 0 ? "free" : "") + '">' + (ship === 0 ? "FREE" : kes(ship)) + '</span></div>' +
+        '<div class="sumrow total"><span>Total</span><span>' + kes(total) + '</span></div>' +
+        (sub < FREE_SHIP ? '<div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v5M12 16.5v.5"/><circle cx="12" cy="12" r="9"/></svg><span>Add ' + kes(FREE_SHIP - sub) + ' more for free delivery.</span></div>' : "") +
+      '</div>';
+
+    drawerFoot.innerHTML =
+      '<div class="sumrow total" style="border:0;margin:0;padding:0 0 12px"><span>Total</span><span>' + kes(total) + '</span></div>' +
+      '<button class="btn btn-terra btn-block" id="goCheckout">Checkout · ' + kes(total) + '</button>' +
+      '<div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg><span>Secure checkout · M-Pesa, card or cash on delivery in Nairobi.</span></div>';
+
+    $("#goCheckout").addEventListener("click", () => setStep("checkout"));
+  }
+
+  function addToCart(id, qty) {
+    const p = byId(id);
+    if (!p) return;
+    const existing = state.cart.find(i => i.id === id);
+    if (existing) existing.qty += (qty || 1);
+    else state.cart.push({ id: id, qty: qty || 1 });
+    updateCartUI();
+    toast(p.name + " added to cart");
+  }
+
+  /* ============================ DRAWER / MODAL ============================ */
+  const drawer = $("#drawer");
+  const scrim = $("#scrim");
+  const qvModal = $("#qvModal");
+  let lastFocus = null;
+
+  function openScrim() { scrim.hidden = false; requestAnimationFrame(() => scrim.classList.add("show")); }
+  function hideScrim() {
+    scrim.classList.remove("show");
+    setTimeout(() => { if (!drawer.classList.contains("open") && !qvModal.classList.contains("open")) scrim.hidden = true; }, 260);
+  }
+
+  function openDrawer() {
+    lastFocus = document.activeElement;
+    updateCartUI();
+    drawer.classList.add("open");
+    drawer.setAttribute("aria-hidden", "false");
+    document.body.classList.add("locked");
+    openScrim();
+    setTimeout(() => $("#closeDrawer").focus(), 60);
+  }
+  function closeDrawer() {
+    drawer.classList.remove("open");
+    drawer.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("locked");
+    hideScrim();
+    if (lastFocus) lastFocus.focus();
+  }
+
+  function openQuickView(id) {
+    const p = byId(id);
+    if (!p) return;
+    lastFocus = document.activeElement;
+    $("#qvContent").innerHTML =
+      '<div class="qv">' +
+        '<div class="thumb" style="--c1:' + p.c1 + ';--c2:' + p.c2 + '"><span class="glyph" aria-hidden="true">' + p.glyph + '</span></div>' +
+        '<div class="qv-body">' +
+          '<div class="brandline">' + p.brand + ' · ' + CATS[p.cat] + '</div>' +
+          '<h2>' + p.name + '</h2>' +
+          '<div class="rating"><span class="stars" aria-hidden="true">' + stars(p.rating) + '</span><span>' + p.rating.toFixed(1) + ' · ' + p.reviews + ' reviews</span></div>' +
+          '<div class="priceline"><span class="price">' + kes(p.price) + '</span>' + (p.was ? '<span class="was">' + kes(p.was) + '</span>' : '') + '</div>' +
+          '<p class="desc">' + p.desc + '</p>' +
+          '<ul class="specs">' + p.specs.map(s => "<li>" + s + "</li>").join("") + '</ul>' +
+          '<div class="qv-actions">' +
+            '<button class="btn btn-primary" data-add="' + p.id + '">Add to cart · ' + kes(p.price) + '</button>' +
+            '<button class="btn btn-ghost" data-close-qv>Keep looking</button>' +
+          '</div>' +
+          '<div class="note" style="margin-top:16px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg><span>In stock · ships within 24 hrs · 7-day returns</span></div>' +
+        '</div>' +
+      '</div>';
+    qvModal.classList.add("open");
+    qvModal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("locked");
+    openScrim();
+    setTimeout(() => $("#qvClose").focus(), 60);
+  }
+  function closeQuickView() {
+    qvModal.classList.remove("open");
+    qvModal.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("locked");
+    hideScrim();
+    if (lastFocus) lastFocus.focus();
+  }
+
+  /* ============================ CHECKOUT STEPS ============================ */
+  const steps = { cart: "Your cart", checkout: "Checkout", done: "Order confirmed" };
+
+  function setStep(step) {
+    state.step = step;
+    $$(".step").forEach(s => { s.hidden = s.dataset.step !== step; });
+    $("#drawerTitle").textContent = steps[step] || "Your cart";
+    drawerFoot.style.display = step === "cart" ? "" : "none";
+    drawer.querySelector(".drawer-body").scrollTop = 0;
+
+    if (step === "checkout") {
+      drawerFoot.style.display = "none";
+      setTimeout(() => $("#fName").focus(), 80);
+    }
+    if (step === "cart") updateCartUI();
+  }
+
+  $("#backToCart").addEventListener("click", () => setStep("cart"));
+
+  // counties
+  (function fillCounties() {
+    const sel = $("#fCounty");
+    sel.innerHTML = COUNTIES.map(c => '<option value="' + c + '">' + c + '</option>').join("");
+    sel.value = "Nairobi";
+    sel.addEventListener("change", () => { if (state.step === "cart") updateCartUI(); });
+  })();
+
+  function validateForm() {
+    let ok = true;
+    const name = $("#fName").value.trim();
+    const phone = $("#fPhone").value.replace(/[\s\-()]/g, "");
+    const addr = $("#fAddress").value.trim();
+
+    const nameErr = $("#errName"), phoneErr = $("#errPhone"), addrErr = $("#errAddress");
+
+    if (name.length < 2) { nameErr.classList.add("show"); ok = false; } else nameErr.classList.remove("show");
+    if (!/^(?:(?:\+254)|0)[17]\d{8}$/.test(phone)) { phoneErr.classList.add("show"); ok = false; } else phoneErr.classList.remove("show");
+    if (addr.length < 4) { addrErr.classList.add("show"); ok = false; } else addrErr.classList.remove("show");
+
+    if (!ok) {
+      const first = drawer.querySelector(".err.show");
+      if (first) first.previousElementSibling.focus();
+    }
+    return ok;
+  }
+
+  // Checkout button lives in drawer footer, injected per step
+  drawerFoot.addEventListener("click", function (e) {
+    const btn = e.target.closest("#placeOrder");
+    if (!btn) return;
+  });
+
+  // Inject "place order" button into the checkout form area via footer swap
+  function mountCheckoutFooter() {
+    if (state.step !== "checkout") return;
+    drawerFoot.style.display = "";
+    const sub = cartSubtotal();
+    const total = sub + shippingFee();
+    drawerFoot.innerHTML =
+      '<div class="sumrow total" style="border:0;margin:0;padding:0 0 12px"><span>Total due</span><span>' + kes(total) + '</span></div>' +
+      '<button class="btn btn-terra btn-block" id="placeOrder">' +
+        '<span class="spinner" aria-hidden="true"></span>Pay ' + kes(total) + '</button>';
+  }
+
+  /* ============================ ORDER ============================ */
+  function orderRef() {
+    return "SAU-" + new Date().getFullYear() + "-" + Math.floor(100000 + Math.random() * 899999);
+  }
+
+  function paymentLabel(v) {
+    return v === "mpesa" ? "M-Pesa" : v === "card" ? "Card" : "Cash on delivery";
+  }
+
+  async function placeOrder(btn) {
+    if (!validateForm()) return;
+
+    const pay = (drawer.querySelector('input[name="pay"]:checked') || {}).value || "mpesa";
+    if (pay === "cod" && countyOf() !== "Nairobi") {
+      toast("Pay on delivery is only available in Nairobi.");
+      return;
+    }
+
+    const name = $("#fName").value.trim();
+    const phone = $("#fPhone").value.replace(/[\s\-()]/g, "");
+    const county = countyOf();
+    const addr = $("#fAddress").value.trim();
+    const sub = cartSubtotal();
+    const ship = shippingFee();
+    const total = sub + ship;
+    const ref = orderRef();
+
+    btn.classList.add("loading");
+    btn.innerHTML = '<span class="spinner" style="display:block" aria-hidden="true"></span>' +
+      (pay === "mpesa" ? "Sending M-Pesa request…" : pay === "card" ? "Opening secure card page…" : "Placing order…");
+    await delay(1600);
+
+    // success panel
+    const count = cartQty();
+    $("#doneMsg").textContent = pay === "mpesa"
+      ? "We've sent an M-Pesa STK push to " + phone + ". Enter your PIN to complete payment — we'll confirm by SMS right away."
+      : pay === "card"
+        ? "Your card payment was authorised. A receipt is on its way to your phone."
+        : "Order placed. Our rider will call you before arriving — have cash or M-Pesa ready.";
+
+    const eta = county === "Nairobi" ? "Today or tomorrow, 9am–6pm" : "1–3 working days by courier";
+
+    $("#orderBox").innerHTML =
+      '<div class="row"><span>Order</span><span class="ref">' + ref + '</span></div>' +
+      '<div class="row"><span>Items</span><span>' + count + '</span></div>' +
+      '<div class="row"><span>Payment</span><span>' + paymentLabel(pay) + '</span></div>' +
+      '<div class="row"><span>Deliver to</span><span>' + name + ', ' + county.split(" (")[0] + '</span></div>' +
+      '<div class="row"><span>Delivery</span><span>' + (ship === 0 ? "Free" : kes(ship)) + '</span></div>' +
+      '<div class="row"><span>Total paid</span><span>' + kes(total) + '</span></div>' +
+      '<div class="row"><span>Estimated arrival</span><span>' + eta + '</span></div>';
+
+    const msg = encodeURIComponent(
+      "Hi Sauti Music, I've just placed order " + ref + " (" + count + " item(s), " + kes(total) + ") to " + county + ". Can you confirm?"
+    );
+    $("#doneWa").href = "https://wa.me/254712345678?text=" + msg;
+
+    state.cart = [];
+    persistCart();
+    updateCartUI();
+    setStep("done");
+    toast("Order " + ref + " confirmed");
+  }
+
+  // Delegate place-order clicks (button lives in the re-rendered footer)
+  document.addEventListener("click", function (e) {
+    const btn = e.target.closest("#placeOrder");
+    if (btn) placeOrder(btn);
+  });
+
+  $("#keepShopping").addEventListener("click", () => {
+    closeDrawer();
+    setTimeout(() => document.getElementById("shop").scrollIntoView({ behavior: "smooth" }), 260);
+  });
+
+  /* ============================ EVENTS ============================ */
+  // header
+  $("#cartBtn").addEventListener("click", openDrawer);
+  $("#closeDrawer").addEventListener("click", closeDrawer);
+  scrim.addEventListener("click", () => { closeDrawer(); closeQuickView(); });
+  $("#qvClose").addEventListener("click", closeQuickView);
+  qvModal.addEventListener("click", e => { if (e.target === qvModal) closeQuickView(); });
+  $("#keepShopping");
+
+  $("#menuBtn").addEventListener("click", function () {
+    const nav = $("#primaryNav");
+    const open = nav.classList.toggle("open");
+    this.setAttribute("aria-expanded", String(open));
+  });
+
+  // search
+  $("#searchForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    state.q = $("#searchInput").value.trim();
+    state.filter = "all";
+    syncChips();
+    renderGrid();
+    document.getElementById("shop").scrollIntoView({ behavior: "smooth" });
+  });
+  $("#searchInput").addEventListener("input", function () {
+    state.q = this.value.trim();
+    if (state.q === "" || state.q.length >= 2) renderGrid();
+  });
+
+  $("#sortSelect").addEventListener("change", function () {
+    state.sort = this.value;
+    renderGrid();
+  });
+
+  // category chips
+  $$(".chip").forEach(chip => {
+    chip.addEventListener("click", () => {
+      state.filter = chip.dataset.cat;
+      syncChips();
+      renderGrid();
+    });
+  });
+
+  // category cards + nav + footer links
+  $$("[data-cat]").forEach(el => {
+    if (el.tagName === "A" || el.classList.contains("cat")) {
+      el.addEventListener("click", () => {
+        state.filter = el.dataset.cat;
+        state.q = "";
+        $("#searchInput").value = "";
+        $("#wishBtn").setAttribute("aria-pressed", "false");
+        syncChips();
+        renderGrid();
+        $("#primaryNav").classList.remove("open");
+        $("#menuBtn").setAttribute("aria-expanded", "false");
+      });
+    }
+  });
+
+  // wishlist toggle in header
+  $("#wishBtn").addEventListener("click", function () {
+    const on = this.getAttribute("aria-pressed") !== "true";
+    this.setAttribute("aria-pressed", String(on));
+    state.filter = on ? "wishlist" : "all";
+    syncChips();
+    renderGrid();
+    document.getElementById("shop").scrollIntoView({ behavior: "smooth" });
+    if (on && !state.wish.length) toast("Your wishlist is empty — tap the heart on any instrument");
+  });
+
+  // product grid delegation
+  grid.addEventListener("click", function (e) {
+    const add = e.target.closest("[data-add]");
+    if (add) {
+      addToCart(add.dataset.add);
+      if (add.classList.contains("add")) {
+        const original = add.innerHTML;
+        add.classList.add("added");
+        add.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Added';
+        setTimeout(() => { add.classList.remove("added"); add.innerHTML = original; }, 1400);
+      }
+      return;
+    }
+    const wish = e.target.closest("[data-wish]");
+    if (wish) {
+      const id = wish.dataset.wish;
+      const idx = state.wish.indexOf(id);
+      if (idx > -1) { state.wish.splice(idx, 1); toast("Removed from wishlist"); }
+      else { state.wish.push(id); toast("Saved to wishlist"); }
+      store("sauti.wish", state.wish);
+      syncWishCount();
+      const p = byId(id);
+      const now = state.wish.indexOf(id) > -1;
+      wish.setAttribute("aria-pressed", String(now));
+      wish.setAttribute("aria-label", (now ? "Remove " : "Save ") + p.name + (now ? " from wishlist" : " to wishlist"));
+      if (state.filter === "wishlist") renderGrid();
+      return;
+    }
+    const quick = e.target.closest("[data-quick]");
+    if (quick) { openQuickView(quick.dataset.quick); return; }
+    const card = e.target.closest(".card");
+    if (card) {
+      // clicking anywhere else on the card opens quick view
+      if (!e.target.closest("button")) openQuickView(card.dataset.id);
+    }
+  });
+
+  // quick view delegation (add to cart from modal)
+  qvModal.addEventListener("click", function (e) {
+    const add = e.target.closest("[data-add]");
+    if (add) { addToCart(add.dataset.add); closeQuickView(); return; }
+    if (e.target.closest("[data-close-qv]")) closeQuickView();
+  });
+
+  // cart drawer delegation
+  drawer.addEventListener("click", function (e) {
+    const q = e.target.closest("[data-qty]");
+    if (q) {
+      const id = q.dataset.id;
+      const delta = Number(q.dataset.qty);
+      const item = state.cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty < 1) state.cart = state.cart.filter(i => i.id !== id);
+      updateCartUI();
+      return;
+    }
+    const rm = e.target.closest("[data-remove]");
+    if (rm) {
+      state.cart = state.cart.filter(i => i.id !== rm.dataset.remove);
+      updateCartUI();
+      toast("Item removed");
+    }
+  });
+
+  // bundle button
+  $$("[data-add-bundle]").forEach(b => {
+    b.addEventListener("click", () => { addToCart(BUNDLE.id); openDrawer(); });
+  });
+
+  // newsletter
+  $("#newsForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    const email = $("#newsEmail").value.trim();
+    if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(email)) { toast("Please enter a valid email address"); return; }
+    toast("You're on the list — check your inbox");
+    this.reset();
+  });
+
+  // keyboard
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    if (qvModal.classList.contains("open")) closeQuickView();
+    else if (drawer.classList.contains("open")) closeDrawer();
+    else {
+      $("#primaryNav").classList.remove("open");
+      $("#menuBtn").setAttribute("aria-expanded", "false");
+    }
+  });
+
+  // keep footer in sync when switching to checkout
+  const origSetStep = setStep;
+  setStep = function (s) { origSetStep(s); if (s === "checkout") mountCheckoutFooter(); };
+
+  function syncWishCount() {
+    const n = state.wish.length;
+    const el = $("#wishCount");
+    el.textContent = n;
+    el.dataset.zero = String(n === 0);
+  }
+
+  // reveal on scroll
+  (function reveals() {
+    const els = $$(".reveal");
+    if (!("IntersectionObserver" in window)) { els.forEach(e => e.classList.add("in")); return; }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    els.forEach(e => io.observe(e));
+  })();
+
+  /* ============================ INIT ============================ */
+  $("#year").textContent = new Date().getFullYear();
+  syncWishCount();
+  renderGrid();
+  updateCartUI();
+  // keep the checkout footer correct when the step is programmatically changed
+  const observer = new MutationObserver(() => {
+    if (state.step === "checkout" && !$("#placeOrder") && state.cart.length) mountCheckoutFooter();
+  });
+  observer.observe(drawerFoot, { childList: true });
+})();
+</script>
 </body>
 </html>
